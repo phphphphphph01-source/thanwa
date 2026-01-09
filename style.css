@@ -1,0 +1,302 @@
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Prompt', Arial, sans-serif;
+  background: linear-gradient(180deg, #eef2f7, #f9fbfd);
+  color: #333;
+  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===============================
+   HEADER
+================================ */
+header {
+  background: linear-gradient(135deg, #3498db, #2c3e50);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+header h1 {
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav ul li {
+  margin: 5px 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #f39c12;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===============================
+   MAIN
+================================ */
+main {
+  flex-grow: 1;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+/* ===============================
+   SECTION CARD
+================================ */
+.section {
+  background-color: white;
+  margin: 25px auto;
+  padding: 35px;
+  max-width: 1200px;
+  border-radius: 12px;
+  border-left: 6px solid #3498db;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.section:hover {
+  transform: translateY(-5px);
+  border-left-color: #f39c12;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   TEXT
+================================ */
+h2, h3 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+p {
+  font-size: 16px;
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  text-align: center;
+}
+
+ul {
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  padding-left: 40px;
+  text-align: left;
+}
+
+/* ===============================
+   BUTTON
+================================ */
+button {
+  background-color: #3498db;
+  color: white;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  display: block;
+  width: 220px;
+  margin: 25px auto;
+  box-shadow: 0 6px 15px rgba(52,152,219,0.3);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #2980b9;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ===============================
+   BUBBLE TABS (ตรงกับ <a class="bubble-btn">)
+================================ */
+.bubble-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.bubble-btn {
+  position: relative;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #eaf3ff, #ffffff);
+  color: #2c3e50;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.bubble-btn:hover {
+  background: linear-gradient(135deg, #3498db, #5dade2);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(52,152,219,0.4);
+}
+
+.bubble-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===============================
+   RESULT BOX
+================================ */
+#result,
+#quiz-result {
+  background: #f1f8ff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border: 1px solid #d6eaff;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* ===============================
+   QUIZ (ใช้กับ HTML จริง)
+================================ */
+.quiz-item {
+  margin-bottom: 35px;
+}
+
+.quiz-item p {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* label = ตัวเลือก */
+.quiz-item label {
+  display: block;
+  background: #f7f9fc;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+/* ซ่อน radio */
+.quiz-item input[type="radio"] {
+  display: none;
+}
+
+/* hover */
+.quiz-item label:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* selected */
+.quiz-item label:has(input:checked) {
+  background: linear-gradient(135deg, #3498db, #5dade2);
+  color: #fff;
+  border-color: #2980b9;
+  box-shadow: 0 10px 25px rgba(52,152,219,0.4);
+}
+
+/* ===============================
+   IMAGES
+================================ */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #2c3e50;
+  color: #fff;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  .section {
+    margin: 12px;
+    padding: 18px;
+  }
+
+  button,
+  input {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .bubble-btn {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+  }
+
+  a,
+  button {
+    min-height: 44px;
+  }
+}
